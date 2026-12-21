@@ -1,0 +1,14 @@
+# Local development notes — kept out of the public repository
+SUMMARY.md
+
+# Dependencies and build artifacts
+node_modules/
+*.tgz
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor garbage
+.DS_Store
+Thumbs.db
