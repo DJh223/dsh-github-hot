@@ -1,0 +1,39 @@
+{
+  "name": "dsh-github-hot",
+  "version": "0.1.1",
+  "type": "module",
+  "description": "Right-sidebar GitHub hot panel for DeepSeek Harness: daily / weekly / monthly star gains and the all-time top list, with an AI-written Chinese intro on every card.",
+  "author": "local",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "github",
+    "trending",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "icon.svg",
+    "README.md",
+    "SUMMARY.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  }
+}
