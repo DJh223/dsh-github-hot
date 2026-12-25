@@ -1,6 +1,6 @@
 {
   "name": "dsh-github-hot",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Right-sidebar GitHub hot panel for DeepSeek Harness: daily / weekly / monthly star gains and the all-time top list, with an AI-written Chinese intro on every card.",
   "author": "DJh223",
@@ -23,6 +23,9 @@
   ],
   "scripts": {
     "selftest": "node selftest.mjs"
+  },
+  "engines": {
+    "dsh": ">=0.2.3"
   },
   "exports": {
     ".": "./index.js",

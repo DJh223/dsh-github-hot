@@ -25,7 +25,7 @@ const name = 'github-hot'
 const inject = ['webServer']
 
 const API_BASE = '/api/github-hot'
-const VERSION = '0.1.1'
+const VERSION = '0.1.2'
 const UA = `dsh-github-hot/${VERSION} (dsh web plugin; read-only discovery)`
 
 /** 可选：来自 config.token / 环境变量的 GitHub token（只用于抬高 API 速率上限）。 */
@@ -747,6 +747,7 @@ function makeRoutes(deps) {
   return [
     {
       kind: 'exact',
+      auth: 'required',
       path: `${API_BASE}/board`,
       handler: async (req, res) => {
         if (!isLoopback(req)) return writeJson(res, 403, { error: 'loopback only' })
@@ -766,6 +767,7 @@ function makeRoutes(deps) {
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: `${API_BASE}/intro`,
       handler: async (req, res) => {
         if (!isLoopback(req)) return writeJson(res, 403, { error: 'loopback only' })
@@ -784,6 +786,7 @@ function makeRoutes(deps) {
     },
     {
       kind: 'exact',
+      auth: 'required',
       path: `${API_BASE}/health`,
       handler: async (req, res) => {
         if (!isLoopback(req)) return writeJson(res, 403, { error: 'loopback only' })

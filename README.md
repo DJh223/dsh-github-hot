@@ -16,6 +16,8 @@ DeepSeek Harness（DSH）右侧栏的 GitHub 热门面板：**今日 / 本周 / 
 
 ## 安装
 
+需要 **DSH ≥ 0.2.3**（`package.json` 的 `engines.dsh` 为 `>=0.2.3`；更低版本会因不满足引擎范围被拒绝加载）。
+
 ```bash
 dsh plugin add github:DJh223/dsh-github-hot
 ```
@@ -37,7 +39,7 @@ dsh plugin add github:DJh223/dsh-github-hot
 
 ## 路由
 
-所有路由仅接受本机回环请求：
+三条路由都声明 `auth: 'required'`：由 DSH 宿主统一做登录/会话准入（`webserver/authorize`，仅已登录的 DSH Web GUI 会话可访问），未通过时由宿主直接返回 401/403/503，请求不会进入 handler。插件侧另外保留基于 socket 的回环校验（仅接受本机回环地址）作为纵深防御。
 
 - `GET /api/github-hot/board?tab=day|week|month|top[&refresh=1]`
 - `GET /api/github-hot/intro?repo=owner/name[&refresh=1]`

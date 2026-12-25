@@ -62,6 +62,7 @@ const call = (route, url) => new Promise((resolve) => {
 })
 
 check('注册了三个路由', routes.length === 3, routes.map((r) => r.path).join(' '))
+check('三条路由 auth 均为 required', routes.every((r) => r.auth === 'required'), routes.map((r) => r.auth).join(','))
 
 for (const tab of ['day', 'week', 'top']) {
   const r = await call(routeOf('/board'), '/api/github-hot/board?tab=' + tab)
